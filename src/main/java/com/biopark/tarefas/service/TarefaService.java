@@ -4,6 +4,7 @@ import com.biopark.tarefas.model.Tarefa;
 import com.biopark.tarefas.repository.TarefaRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,5 +38,31 @@ public class TarefaService {
             tarefa.setConcluida(!tarefa.getConcluida());
             tarefaRepository.save(tarefa);
         });
+    }
+
+    public List<Tarefa> listarPendentes(){
+        List<Tarefa> todas = listarTodas();
+        List<Tarefa> pendentes = new ArrayList<>();
+
+        for (Tarefa tarefa : todas) {
+            if (!tarefa.getConcluida()){
+                pendentes.add(tarefa);
+            }
+        }
+
+        return pendentes;
+    }
+
+    public List<Tarefa> listarConcluidas(){
+        List<Tarefa> todas = listarTodas();
+        List<Tarefa> concluidas = new ArrayList<>();
+
+        for (Tarefa tarefa : todas){
+            if (tarefa.getConcluida()){
+                concluidas.add(tarefa);
+            }
+        }
+
+        return concluidas;
     }
 }

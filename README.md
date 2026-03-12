@@ -31,14 +31,15 @@ A aplicação será iniciada na porta **8080**.
 
 ## URLs Disponíveis
 
-| URL                          | Método | Descrição                      |
-|------------------------------|--------|--------------------------------|
-| `/tarefas`                   | GET    | Listar todas as tarefas        |
-| `/tarefas/novo`              | GET    | Formulário para nova tarefa    |
-| `/tarefas/editar/{id}`       | GET    | Formulário para editar tarefa  |
-| `/tarefas/salvar`            | POST   | Salvar tarefa (criar/atualizar)|
-| `/tarefas/excluir/{id}`      | POST   | Excluir tarefa                 |
-| `/tarefas/status/{id}`       | GET    | Alternar status da tarefa      |
+| URL                          | Método | Descrição                       |
+|------------------------------|--------|---------------------------------|
+| `/tarefas`                   | GET    | Listar todas as tarefas         |
+| `/tarefas/novo`              | GET    | Formulário para nova tarefa     |
+| `/tarefas/editar/{id}`       | GET    | Formulário para editar tarefa   |
+| `/tarefas/salvar`            | POST   | Salvar tarefa (criar/atualizar) |
+| `/tarefas/excluir/{id}`      | POST   | Excluir tarefa                  |
+| `/tarefas?filtro=pendentes`  | GET    | Filtro de atividades pendentes  |
+| `/tarefas?filtro=concluidas` | GET    | Filtro de atividades concluidas |
 
 ## Estrutura do Projeto
 
@@ -63,3 +64,4 @@ com.biopark.tarefas/
 - Mensagens flash de sucesso/erro
 - 3 tarefas de exemplo pré-cadastradas
 - Interface responsiva com CSS customizado
+- Filtro de status das tarefas

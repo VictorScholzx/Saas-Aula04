@@ -1,9 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{tarefas/fragments/head :: head('Gerenciador de Tarefas')}"></head>
+<head th:replace="~{tarefas/fragments/head :: head('Gerenciador de Tarefas')}">
+    <meta charset="UTF-8">
+</head>
 <body>
     <div class="container">
         <h1>Gerenciador de Tarefas</h1>
+
+        <div style="margin: 20px 0;">
+            <div>
+                <a href="/tarefas" style="margin-right: 10px;" th:style="${filtroAtivo == 'todas'} ? 'font-weight: bold;' : ''">Todas</a>
+                <a href="/tarefas?filtro=pendentes" style="margin-right: 10px;" th:style="${filtroAtivo == 'pendentes'} ? 'font-weight: bold;' : ''">Pendentes</a>
+                <a href="/tarefas?filtro=concluidas" style="margin-right: 10px;" th:style="${filtroAtivo == 'concluidas'} ? 'font-weight: bold;' : ''">Concluídas</a>
+            </div>
+
+            <p th:text="'Você tem ' + ${totalTarefas} + ' tarefas (' + ${totalPendentes} + ' pendentes, ' + ${totalConcluidas} + ' concluídas)'"></p>
+        </div>
 
         <a th:href="@{/tarefas/novo}" class="btn btn-primary">Nova Tarefa</a>
 

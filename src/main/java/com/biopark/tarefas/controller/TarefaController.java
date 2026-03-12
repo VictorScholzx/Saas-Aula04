@@ -6,11 +6,10 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/tarefas")
@@ -23,8 +22,42 @@ public class TarefaController {
     }
 
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("tarefas", tarefaService.listarTodas());
+    public String listar(@RequestParam(required = false) String filtro, Model model) {
+        List<Tarefa> tarefas;
+        String filtroAtivo = "todas";
+
+        if (filtro != null) {
+            if (filtro.equals("pendentes")){
+                tarefas = tarefaService.listarPendentes();
+                    filtroAtivo = "pendentes";
+            } else if (filtro.equals("concluidas")){
+                tarefas = tarefaService.listarConcluidas();
+                filtroAtivo = "concluidas";
+            } else {
+                tarefas = tarefaService.listarTodas();
+            }
+        } else {
+            tarefas = tarefaService.listarTodas();
+        }
+
+        List<Tarefa> todasTarefas = tarefaService.listarTodas();
+        int pendentes = 0;
+        int concluidas = 0;
+
+        for (Tarefa t : todasTarefas){
+            if (t.getConcluida()){
+                concluidas++;
+            } else {
+                pendentes++;
+            }
+        }
+
+        model.addAttribute("tarefas", tarefas);
+        model.addAttribute("filtroAtivo", filtroAtivo);
+        model.addAttribute("totalTarefas", todasTarefas.size());
+        model.addAttribute("totalPendentes", pendentes);
+        model.addAttribute("totalConcluidas", concluidas);
+
         return "tarefas/lista";
     }
 
